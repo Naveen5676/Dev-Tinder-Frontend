@@ -1,14 +1,27 @@
-import { useState } from 'react'
-
-
+import Navbar from './components/Navbar'
+import { createBrowserRouter, RouterProvider } from "react-router-dom"
+import RootLayout from './RootLayout'
+import Login from './components/Login'
 
 function App() {
-  const [count, setCount] = useState(0)
+  
+  const router = createBrowserRouter([
+    {
+      path:"/",
+      element: <RootLayout/>,
+      children:[
+        {
+          path:"/login",
+          element:<Login />
+        }
+      ]
+    }
+  ])
 
   return (
     <>
-    
-      <h1>Dev Tinder</h1>
+      
+      <RouterProvider router={router}/>
     </>
   )
 }
