@@ -15,24 +15,29 @@ const RootLayout = () => {
   const fetchUser = async () => {
     try {
 
+      if (!Cookies.get("token")) {
+        navigate("/login");
+      }
+
       const response = await dispatch(getUser()).unwrap();
       console.log(response);
 
     } catch (error) {
       const msg = error?.message || "Something went wrong";
       console.error(msg)
+
       navigate("/login")
 
 
     }
   }
 
-  useEffect(() => {
-    if (!user && Cookies.get("token")) {
-      console.log('user ', user)
-      fetchUser();
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (!user) {
+  //     console.log('user ', user)
+  //     fetchUser();
+  //   }
+  // }, []);
 
 
   return (

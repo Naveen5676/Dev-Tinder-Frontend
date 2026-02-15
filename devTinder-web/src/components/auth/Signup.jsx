@@ -6,13 +6,14 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useDispatch } from 'react-redux'
 import useToast from '../../hooks/useToast'
 import { signupUser } from '../../store/actions/authActions'
-
+import { useNavigate } from 'react-router-dom'
 
 
 const Signup = () => {
 
     const dispatch = useDispatch();
     const { showSuccess, showError } = useToast();
+    const navigate = useNavigate();
 
     const { control, getValues, formState: { errors, isValid } } = useForm({
         defaultValues: {
@@ -37,7 +38,12 @@ const Signup = () => {
             }
             const response = await dispatch(signupUser(payload)).unwrap();
             console.log('response', response);
-            showSuccess("Signup successful!");
+            if (response.success) {
+                const msg = response?.message || "Signup successful!"
+                showSuccess(msg);
+                navigate('/login')
+            }
+
         } catch (error) {
             console.log("Signup failed caught in component:", error);
             const errorMessage = error?.response?.data?.message || error?.message || "Signup failed. Please check your credentials.";

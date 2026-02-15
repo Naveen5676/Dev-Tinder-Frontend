@@ -9,38 +9,48 @@ import {
 
 export const loginUser = createAsyncThunk(
   "auth/loginUser",
-  async (credentials) => {
-    const response = await api.post(LOGIN_ROUTE, credentials);
-    return response.data;
+  async (credentials, { rejectWithValue }) => {
+    try {
+      const response = await api.post(LOGIN_ROUTE, credentials);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
   },
 );
 
 export const signupUser = createAsyncThunk(
   "auth/signupUser",
-  async (credentials) => {
+  async (credentials, { rejectWithValue }) => {
     try {
       const response = await api.post(SINGUP_ROUTE, credentials);
       return response.data;
     } catch (error) {
-      throw error;
+      return rejectWithValue(error);
     }
   },
 );
 
-export const logoutUser = createAsyncThunk("auth/logoutUser", async () => {
-  try {
-    const response = await api.post(LOGOUT_ROUTE);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
-});
+export const logoutUser = createAsyncThunk(
+  "auth/logoutUser",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await api.post(LOGOUT_ROUTE);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  },
+);
 
-export const getUser = createAsyncThunk("auth/getUser", async () => {
-  try {
-    const response = await api.get(GET_USER_ROUTE);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
-});
+export const getUser = createAsyncThunk(
+  "auth/getUser",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await api.get(GET_USER_ROUTE);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  },
+);

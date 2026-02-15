@@ -1,8 +1,8 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { useDispatch } from 'react-redux'
 import { useNavigate, Link } from 'react-router-dom'
-
+import { getUser } from "../../store/actions/authActions"
 
 import { logoutUser } from "../../store/actions/authActions"
 
@@ -14,12 +14,27 @@ const Navbar = () => {
 
   const handleLogout = async () => {
     try {
-      const resposne = await dispatch(logoutUser());
+      const resposne = await dispatch(logoutUser()).unwrap();
       navigate("/login");
     } catch (error) {
       console.log(error)
     }
   }
+
+  const fetchUser = async () => {
+    try {
+      const response = await dispatch(getUser()).unwrap();
+      console.log(response);
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  useEffect(() => {
+    if (!user) {
+      fetchUser();
+    }
+  }, []);
 
   return (
     <div className="navbar bg-base-300 ">

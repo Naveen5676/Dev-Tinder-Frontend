@@ -7,6 +7,8 @@ import Login from './components/auth/Login'
 import Signup from './components/auth/Signup'
 import Feed from './components/main/Feed'
 import Profile from './components/main/Profile'
+import EditProfile from "./components/main/EditProfile";
+import NotFound from "./components/common/NotFound";
 
 function App() {
 
@@ -36,6 +38,15 @@ function App() {
           path: "/profile",
           element: <Profile />,
           loader: authLoader
+        },
+        {
+          path: "/profile/edit",
+          element: <EditProfile />,
+          loader: authLoader,
+        },
+        {
+          path: "*",
+          element: <NotFound />
         }
       ]
     }
