@@ -49,7 +49,8 @@ const Feed = () => {
             remove(0); // Remove the current card locally
 
             // Check if we need to load more
-            if (fields.length <= 3 && hasMore) {
+            const remainingCount = getValues("feedItems").length;
+            if (remainingCount < 3 && hasMore) {
                 const nextPage = page + 1;
                 setValue("page", nextPage);
                 fetchFeed(nextPage);
@@ -59,8 +60,10 @@ const Feed = () => {
         }
     };
 
-    if (fields.length === 0) {
-        if (isLoading) {
+    const feedItems = watch("feedItems") || [];
+
+    if (feedItems.length === 0) {
+        if (isLoading && page === 1) {
             return (
                 <div className="flex justify-center items-center min-h-[60vh]">
                     <span className="loading loading-spinner loading-lg text-primary"></span>
@@ -68,14 +71,17 @@ const Feed = () => {
             );
         }
         return (
-            <div className="text-center mt-20">
-                <h2 className="text-2xl font-bold opacity-50">No more profiles today!</h2>
-                <p className="mt-2 text-base-content/60">Check back later for new connections.</p>
+            <div className="text-center mt-20 px-4">
+                <div className="max-w-md mx-auto p-8 rounded-3xl bg-base-200 shadow-inner">
+                    <h2 className="text-3xl font-bold opacity-80 mb-2">No more profiles today!</h2>
+                    <p className="text-base-content/60 mb-6">Check back later for new connections.</p>
+                    <button onClick={() => fetchFeed(1)} className="btn btn-outline btn-primary">Refresh Feed</button>
+                </div>
             </div>
         );
     }
 
-    const currentProfile = fields[0];
+    const currentProfile = feedItems[0];
 
     return (
         <div className="flex justify-center items-start mt-10 px-4">

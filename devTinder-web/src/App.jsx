@@ -9,6 +9,8 @@ import Feed from './components/main/Feed'
 import Profile from './components/main/Profile'
 import EditProfile from "./components/main/EditProfile";
 import NotFound from "./components/common/NotFound";
+import Connections from "./components/main/Connections"
+import Requests from "./components/main/Requests"
 
 function App() {
 
@@ -43,6 +45,16 @@ function App() {
           path: "/profile/edit",
           element: <EditProfile />,
           loader: authLoader,
+        },
+        {
+          path: "/connections",
+          element: <Connections />,
+          loader: authLoader
+        },
+        {
+          path: "/requests",
+          element: <Requests />,
+          loader: authLoader
         },
         {
           path: "*",

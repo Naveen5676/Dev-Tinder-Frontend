@@ -37,7 +37,6 @@ const Signup = () => {
                 password: data.password,
             }
             const response = await dispatch(signupUser(payload)).unwrap();
-            console.log('response', response);
             if (response.success) {
                 const msg = response?.message || "Signup successful!"
                 showSuccess(msg);
@@ -45,7 +44,7 @@ const Signup = () => {
             }
 
         } catch (error) {
-            console.log("Signup failed caught in component:", error);
+            console.error("Signup failed caught in component:", error);
             const errorMessage = error?.response?.data?.message || error?.message || "Signup failed. Please check your credentials.";
             showError(errorMessage);
         }

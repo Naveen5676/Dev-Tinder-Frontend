@@ -31,7 +31,6 @@ const EditProfile = () => {
     const fetchProfile = async () => {
         try {
             const response = await dispatch(getProfile()).unwrap();
-            console.log(response);
             populateForm(response.data);
         } catch (error) {
             console.error(error);
@@ -71,7 +70,7 @@ const EditProfile = () => {
             }
 
         } catch (error) {
-            console.log("Update failed caught in component:", error);
+            console.error("Update failed caught in component:", error);
             const errorMessage = error?.response?.data?.message || error?.message || (typeof error === 'string' ? error : "Update failed.");
             showError(errorMessage);
         }

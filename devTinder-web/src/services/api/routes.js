@@ -5,3 +5,7 @@ export const GET_PROFILE_ROUTE = "/profile/view";
 export const UPDATE_PROFILE_ROUTE = "/profile/edit";
 export const LOGOUT_ROUTE = "/logout";
 export const FEED_ROUTE = "/user/feed";
+export const CONNECTIONS_ROUTE = "/user/connections";
+export const GET_REQUESTS = "/user/request/received";
+export const POST_REQUEST_REVIEW = "/request/review";
+export const POST_REQUEST_SEND = "/request/send";

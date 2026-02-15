@@ -28,7 +28,7 @@ const feedSlice = createSlice({
         state.error = action.payload;
       })
       // sendConnection
-      builder
+    builder
       .addCase(sendConnection.pending, (state) => {
         state.isLoading = true;
         state.isError = false;

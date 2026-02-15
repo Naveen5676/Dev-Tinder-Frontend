@@ -24,7 +24,6 @@ export const updateProfile = createAsyncThunk(
       const response = await api.patch(UPDATE_PROFILE_ROUTE, data);
       return response.data;
     } catch (error) {
-      console.log("Update profile failed caught in action:", error);
       return rejectWithValue(error);
     }
   },

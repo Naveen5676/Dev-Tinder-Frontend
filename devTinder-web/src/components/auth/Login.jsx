@@ -31,13 +31,13 @@ const Login = () => {
             }
             const response = await dispatch(loginUser(payload)).unwrap();
             if (response.success) {
-                console.log('response', response);
+
                 showSuccess("Login successful!");
                 navigate("/feed")
             }
 
         } catch (error) {
-            console.log("Login failed caught in component:", error);
+            console.error("Login failed caught in component:", error);
             const errorMessage = error?.response?.data?.message || error?.message || "Login failed. Please check your credentials.";
             showError(errorMessage);
         }
